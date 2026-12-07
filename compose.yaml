@@ -7,6 +7,8 @@ services:
       - "80:80"
     volumes:
       - "./caddy/Caddyfile:/etc/caddy/Caddyfile:ro"
+    x-google-cloudrun:
+      ingress-container: true
   backend:
     image: ghcr.io/ridhaginanjar/cv-inference-be:1.0.2
     env_file:
