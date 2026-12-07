@@ -1,6 +1,17 @@
 :80 {
   handle /api/* {
-    reverse_proxy backend:8000
+    @predict {
+      method POST
+      path /api/predict
+    }
+
+    handle @predict {
+      reverse_proxy backend:8000
+    }
+
+    handle {
+      respond "Not Found" 404
+    }
   }
 
   handle {

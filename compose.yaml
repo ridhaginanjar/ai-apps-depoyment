@@ -9,7 +9,5 @@ services:
       - "./caddy/Caddyfile:/etc/caddy/Caddyfile:ro"
   backend:
     image: ghcr.io/ridhaginanjar/cv-inference-be:1.0.2
-    ports:
-      - "8000:8000"
     env_file:
       - ./.env
