@@ -14,6 +14,21 @@
     }
   }
 
+  handle /health/* {
+    @healthcheck {
+      method GET
+      path /health/ready
+    }
+
+    handle @healthcheck {
+      reverse_proxy backend:8000
+    }
+
+    handle {
+      respond "Not Found" 404
+    }
+  }
+
   handle {
     root * /srv
     file_server

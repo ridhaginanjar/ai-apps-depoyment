@@ -1,6 +1,6 @@
 services:
   frontend:
-    image: ridhoginanjar/cv-inference-fe:1.0.2
+    image: ridhoginanjar/cv-inference-fe:1.0.3
     ports:
       - "5000:5000"
       - "443:443"
@@ -10,6 +10,6 @@ services:
     x-google-cloudrun:
       ingress-container: true
   backend:
-    image: ridhoginanjar/cv-inference-be:1.0.2
+    image: ridhoginanjar/cv-inference-be:1.0.3
     env_file:
       - ./.env
